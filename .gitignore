@@ -1,0 +1,11 @@
+# Secretos y datos locales
+.env
+backend/.env
+leads.csv
+backend/leads.csv
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
