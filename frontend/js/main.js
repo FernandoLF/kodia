@@ -18,6 +18,7 @@ const waLink = (text) =>
   `https://wa.me/${KODIA_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
 
 document.addEventListener("DOMContentLoaded", () => {
+  initHeroArt();
   initMenu();
   initReveal();
   initYear();
@@ -306,4 +307,27 @@ function initAssistant() {
       showWhatsAppHandoff(summary);
     }, 450);
   }
+}
+
+// ---------- Ilustración del inicio: se inclina siguiendo el mouse ----------
+function initHeroArt() {
+  const art = document.querySelector(".hero-art");
+  if (!art) return;
+  const tilt = art.querySelector(".hero-art__tilt");
+  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const conMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (quieto || !conMouse) return;
+
+  const hero = art.closest(".hero") || document.body;
+  hero.addEventListener("pointermove", (e) => {
+    const r = art.getBoundingClientRect();
+    const x = (e.clientX - (r.left + r.width / 2)) / r.width;
+    const y = (e.clientY - (r.top + r.height / 2)) / r.height;
+    tilt.style.setProperty("--ry", `${Math.max(-1, Math.min(1, x)) * 10}deg`);
+    tilt.style.setProperty("--rx", `${Math.max(-1, Math.min(1, -y)) * 8}deg`);
+  });
+  hero.addEventListener("pointerleave", () => {
+    tilt.style.setProperty("--ry", "0deg");
+    tilt.style.setProperty("--rx", "0deg");
+  });
 }
