@@ -7,7 +7,9 @@
 // ---------- CONFIGURACIÓN (edita estos valores) ----------
 const KODIA_CONFIG = {
   // URL de tu backend en Python (FastAPI). Ej: "https://api.kodia.com"
-  apiUrl: "http://localhost:8000",
+  // Vacío = sin backend: el asistente usa el modo guiado y el formulario abre WhatsApp.
+  // Para probar el backend en tu PC: "http://localhost:8000"
+  apiUrl: "",
   // Tu número de WhatsApp con código de país, sin + ni espacios. Ej: 502XXXXXXXX
   whatsapp: "50200000000",
 };
@@ -80,6 +82,20 @@ function initContactForm() {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form).entries());
     status.className = "form-status";
+
+    // Sin backend: enviamos el mensaje directo por WhatsApp
+    if (!KODIA_CONFIG.apiUrl) {
+      const text =
+        `¡Hola KódIA! Soy ${data.nombre || ""}${data.pais ? ` (${data.pais})` : ""}.\n` +
+        `Correo: ${data.email || ""}\n` +
+        `Servicio: ${data.servicio || ""}\n` +
+        `${data.mensaje || ""}`;
+      window.open(waLink(text), "_blank", "noopener");
+      status.classList.add("ok");
+      status.innerHTML = `¡Listo! Abrimos WhatsApp con tu mensaje. Si no se abrió, <a href="${waLink(text)}" target="_blank" rel="noopener">toca aquí</a>.`;
+      return;
+    }
+
     status.textContent = "Enviando…";
 
     try {
@@ -226,6 +242,14 @@ function initAssistant() {
     addMessage(text, "user");
 
     if (offlineMode) return runOffline(text);
+
+    // Sin backend configurado: pasamos directo al flujo guiado
+    if (!KODIA_CONFIG.apiUrl) {
+      offlineMode = true;
+      offlineStep = 0;
+      offlineAnswers.inicio = text;
+      return runOffline(null);
+    }
 
     history.push({ role: "user", content: text });
     const typing = addMessage("Escribiendo…", "bot");

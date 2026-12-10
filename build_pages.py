@@ -3,7 +3,11 @@ Uso: python build_pages.py  ->  escribe los .html en frontend/
 """
 from pathlib import Path
 
-SITE_URL = "https://www.tudominio.com"  # <- cambia por tu dominio real
+SITE_URL = "https://fernandolf.github.io/kodia"  # <- cambia por tu dominio cuando lo compres
+EMAIL = "hola@tudominio.com"  # <- correo de contacto
+GITHUB_URL = "https://github.com/FernandoLF"
+FUNDADOR = "Fernando López"
+PORTAFOLIO_URL = "https://fernandolf.github.io"
 OUT = Path(__file__).parent / "frontend"
 
 NAV = [
@@ -52,13 +56,13 @@ FOOTER = f"""  <footer class="site-footer">
           <h4>Contacto</h4>
           <ul>
             <li><a href="#" data-wa>WhatsApp</a></li>
-            <li><a href="mailto:hola@tudominio.com">hola@tudominio.com</a></li>
-            <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+            <li><a href="{GITHUB_URL}" target="_blank" rel="noopener">GitHub</a></li>
             <li>Ciudad de Guatemala 🇬🇹</li>
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">© <span data-year></span> KódIA. Hecho a la medida, sin plantillas.</div>
+      <div class="footer-bottom">© <span data-year></span> KódIA. Hecho a la medida, sin plantillas. · Fundada por <a href="{PORTAFOLIO_URL}" target="_blank" rel="noopener">{FUNDADOR}</a></div>
     </div>
   </footer>
 
@@ -439,7 +443,7 @@ PROYECTOS = """  <main id="main">
         <span class="eyebrow">Código abierto</span>
         <h2>Conoce nuestro trabajo técnico</h2>
         <p class="lead">Revisa nuestros proyectos y experiencia en desarrollo de software, APIs y bases de datos.</p>
-        <div class="btn-row"><a class="btn btn--ghost" href="https://github.com/" target="_blank" rel="noopener">Ver GitHub →</a></div>
+        <div class="btn-row"><a class="btn btn--ghost" href="%%GITHUB_URL%%" target="_blank" rel="noopener">Ver GitHub →</a><a class="btn btn--ghost" href="%%PORTAFOLIO_URL%%" target="_blank" rel="noopener">Conoce a %%FUNDADOR%% →</a></div>
       </div>
     </section>
 
@@ -465,9 +469,9 @@ CONTACTO = """  <main id="main">
             <div class="card__icon">💬</div>
             <div><h3 style="color:var(--text)">WhatsApp</h3><p>Escríbenos directamente y conversemos.</p></div>
           </a>
-          <a class="card reveal" href="mailto:hola@tudominio.com" style="text-decoration:none">
+          <a class="card reveal" href="mailto:%%EMAIL%%" style="text-decoration:none">
             <div class="card__icon">✉️</div>
-            <div><h3 style="color:var(--text)">Correo</h3><p>hola@tudominio.com</p></div>
+            <div><h3 style="color:var(--text)">Correo</h3><p>%%EMAIL%%</p></div>
           </a>
         </div>
 
@@ -521,8 +525,10 @@ PAGES = [
 if __name__ == "__main__":
     for file, title, desc, body, extra in PAGES:
         html = head(file, title, desc, extra) + header(file) + "\n\n" + body + "\n" + FOOTER
-        (OUT / file).write_text(html, encoding="utf-8")
-        print("✓", file)
+        for clave, valor in {"EMAIL": EMAIL, "GITHUB_URL": GITHUB_URL, "PORTAFOLIO_URL": PORTAFOLIO_URL, "FUNDADOR": FUNDADOR}.items():
+            html = html.replace(f"%%{clave}%%", valor)
+        (OUT / file).write_text(html, encoding="utf-8", newline="\n")
+        print("OK", file)
 
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
     urls = "\n".join(
@@ -532,4 +538,4 @@ if __name__ == "__main__":
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
         encoding="utf-8",
     )
-    print("✓ robots.txt, sitemap.xml")
+    print("OK robots.txt, sitemap.xml")
