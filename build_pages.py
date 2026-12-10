@@ -149,19 +149,20 @@ INDEX = """  <main id="main">
             <span>Atención en español</span>
           </div>
         </div>
-        <div class="code-window" aria-hidden="true">
-          <div class="code-window__bar"><i></i><i></i><i></i></div>
-<pre><span class="tok-c"># Tu negocio, en línea y con IA</span>
-<span class="tok-k">from</span> kodia <span class="tok-k">import</span> SitioWeb, AsistenteIA
-
-sitio = <span class="tok-f">SitioWeb</span>(
-    negocio=<span class="tok-s">"Tu empresa"</span>,
-    velocidad=<span class="tok-s">"ultra rápida"</span>,
-    seo=<span class="tok-n">True</span>,
-    plantillas=<span class="tok-n">None</span>,
-)
-sitio.<span class="tok-f">agregar</span>(<span class="tok-f">AsistenteIA</span>(<span class="tok-s">"24/7"</span>))
-sitio.<span class="tok-f">publicar</span>()  <span class="tok-c"># 🚀 ¡Listo!</span></pre>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-art__glow"></div>
+          <div class="hero-art__tilt">
+            <img class="hero-art__img" src="img/hero-ilustracion.webp" width="1000" height="898" alt="" fetchpriority="high" decoding="async" />
+            <span class="hero-art__ping" style="--x:13.9%;--y:53.4%"></span>
+            <span class="hero-art__ping" style="--x:89.8%;--y:57.3%;--d:1.2s"></span>
+            <span class="hero-art__ping" style="--x:84%;--y:43.6%;--d:2.4s"></span>
+            <span class="hero-art__ping hero-art__ping--ai" style="--x:92.8%;--y:28.6%;--d:.6s"></span>
+            <span class="hero-art__spark" style="--x:6%;--y:18%"></span>
+            <span class="hero-art__spark" style="--x:58%;--y:4%;--d:1.5s"></span>
+            <span class="hero-art__spark" style="--x:97%;--y:78%;--d:.8s"></span>
+            <span class="hero-art__spark" style="--x:30%;--y:92%;--d:2.2s"></span>
+            <span class="hero-art__spark" style="--x:72%;--y:12%;--d:3s"></span>
+          </div>
         </div>
       </div>
     </section>
