@@ -12,13 +12,13 @@ OUT = Path(__file__).parent / "frontend"
 
 # (href, etiqueta, submenú)
 NAV = [
-    ("servicios.html", "Páginas web", [
-        ("servicios.html#landing", "Landing page", "Una página · desde Q2,500"),
-        ("servicios.html#sitios", "Sitio web", "5 páginas · desde Q4,500"),
-        ("servicios.html#tienda", "Tienda en línea", "Catálogo y pagos · desde Q8,000"),
+    ("servicios.html#landing", "Landing page", []),
+    ("servicios.html#sitios", "Sitio web", []),
+    ("servicios.html#tienda", "Tienda en línea", []),
+    ("salones.html", "Software", [
+        ("salones.html", "Para salones de belleza", "Próximamente · desde Q250 al mes"),
+        ("clinicas.html", "Para clínicas", "Próximamente · a cotizar"),
     ]),
-    ("salones.html", "Software para salones", []),
-    ("clinicas.html", "Software para clínicas", []),
     ("capacitacion.html", "Capacitación IA", []),
     ("contacto.html", "Contacto", []),
 ]
@@ -38,7 +38,7 @@ WA_ICON = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.
 
 
 def nav_item(href: str, label: str, sub: list, active: str) -> str:
-    current = ' aria-current="page"' if href == active else ""
+    current = ' aria-current="page"' if href == active or any(h == active for h, *_ in sub) else ""
     if not sub:
         return f'        <li><a href="{href}"{current}>{label}</a></li>'
     items = "\n".join(
@@ -46,7 +46,7 @@ def nav_item(href: str, label: str, sub: list, active: str) -> str:
     )
     return f"""        <li class="has-sub">
           <a href="{href}"{current}>{label}</a>
-          <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Ver paquetes de {label.lower()}">▾</button>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Ver opciones de {label.lower()}">▾</button>
           <ul class="sub-menu">
 {items}
           </ul>

@@ -37,7 +37,15 @@ function initMenu() {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.textContent = open ? "✕" : "☰";
   });
-  // Submenú (Páginas web ▾): en escritorio se abre con el mouse; en teléfono, con la flecha
+  // Al tocar un enlace (por ejemplo servicios.html#tienda estando en esa página), el menú se cierra
+  links.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => {
+      links.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "☰";
+    })
+  );
+  // Submenú (Software ▾): en escritorio se abre con el mouse; en teléfono, con la flecha
   document.querySelectorAll(".sub-toggle").forEach((btn) => {
     const sub = btn.nextElementSibling;
     btn.addEventListener("click", () => {
