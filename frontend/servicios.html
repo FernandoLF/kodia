@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Servicios: landing pages y sitios web | KódIA</title>
-  <meta name="description" content="Desarrollo de landing pages y sitios web informativos a la medida, sin plantillas. SEO, velocidad, seguridad e integración con IA y WhatsApp." />
+  <title>Páginas web: landing page, sitio web y tienda en línea | KódIA</title>
+  <meta name="description" content="Paquetes de páginas web a la medida en Guatemala: landing page desde Q2,500, sitio web de 5 páginas desde Q4,500 y tienda en línea desde Q8,000." />
   <link rel="canonical" href="https://fernandolf.github.io/kodia/servicios.html" />
   <meta name="theme-color" content="#060d1f" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_LA" />
   <meta property="og:site_name" content="KódIA" />
-  <meta property="og:title" content="Servicios: landing pages y sitios web | KódIA" />
-  <meta property="og:description" content="Desarrollo de landing pages y sitios web informativos a la medida, sin plantillas. SEO, velocidad, seguridad e integración con IA y WhatsApp." />
+  <meta property="og:title" content="Páginas web: landing page, sitio web y tienda en línea | KódIA" />
+  <meta property="og:description" content="Paquetes de páginas web a la medida en Guatemala: landing page desde Q2,500, sitio web de 5 páginas desde Q4,500 y tienda en línea desde Q8,000." />
   <meta property="og:url" content="https://fernandolf.github.io/kodia/servicios.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23060d1f'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%2322d3ee' font-family='Arial' font-weight='bold'>K</text></svg>" />
@@ -26,10 +26,18 @@
     <nav class="nav container" aria-label="Principal">
       <a class="logo" href="index.html" aria-label="KódIA, inicio">Kód<span>IA</span></a>
       <ul class="nav-links">
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="servicios.html" aria-current="page">Servicios</a></li>
+        <li class="has-sub">
+          <a href="servicios.html" aria-current="page">Páginas web</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Ver paquetes de páginas web">▾</button>
+          <ul class="sub-menu">
+            <li><a href="servicios.html#landing"><strong>Landing page</strong><small>Una página · desde Q2,500</small></a></li>
+            <li><a href="servicios.html#sitios"><strong>Sitio web</strong><small>5 páginas · desde Q4,500</small></a></li>
+            <li><a href="servicios.html#tienda"><strong>Tienda en línea</strong><small>Catálogo y pagos · desde Q8,000</small></a></li>
+          </ul>
+        </li>
+        <li><a href="salones.html">Software para salones</a></li>
+        <li><a href="clinicas.html">Software para clínicas</a></li>
         <li><a href="capacitacion.html">Capacitación IA</a></li>
-        <li><a href="proyectos.html">Proyectos</a></li>
         <li><a href="contacto.html">Contacto</a></li>
       </ul>
       <a class="btn btn--primary" href="contacto.html" data-open-assistant>Cotiza gratis</a>
@@ -40,39 +48,59 @@
   <main id="main">
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow">Servicios</span>
-        <h1>Soluciones web <span class="gradient-text">hechas para ti</span></h1>
-        <p class="lead">Cada proyecto es distinto. Por eso no usamos plantillas: escuchamos tu necesidad y construimos exactamente lo que tu negocio requiere.</p>
+        <span class="eyebrow">Páginas web</span>
+        <h1>Elige el paquete <span class="gradient-text">para tu negocio</span></h1>
+        <p class="lead">Tres paquetes con precio claro desde el inicio. Todos programados a la medida, sin plantillas. El precio final depende del contenido y las funciones extra que necesites.</p>
       </div>
     </section>
 
     <section class="section" style="padding-top:20px">
-      <div class="container grid grid-2">
-        <article class="card reveal" id="landing">
+      <div class="container grid grid-3 pricing">
+        <article class="card plan reveal" id="landing">
           <div class="card__icon">🚀</div>
-          <h2 style="font-size:1.7rem">Landing pages</h2>
-          <p>Ideal para lanzar un producto, promocionar un servicio o captar clientes desde tus anuncios en redes sociales.</p>
+          <h2>Landing page</h2>
+          <p class="plan__what">Una sola página enfocada en un objetivo: que te escriban, te compren o se registren.</p>
+          <p class="plan__price"><small>desde</small> Q2,500 <small>pago único</small></p>
           <ul>
-            <li>Diseño enfocado en convertir visitantes en clientes</li>
+            <li>1 página con todas sus secciones</li>
             <li>Botón de WhatsApp y formulario de contacto</li>
             <li>Optimizada para celulares y para Google</li>
-            <li>Opcional: asistente con IA para atender consultas</li>
+            <li>Ideal para anuncios en redes sociales</li>
           </ul>
-          <a class="btn btn--primary" href="#" data-open-assistant>Quiero una landing</a>
+          <p class="plan__time">⏱ Lista en 1 a 2 semanas</p>
+          <a class="btn btn--ghost" href="#" data-wa="¡Hola KódIA! Me interesa el paquete Landing page.">Quiero mi landing</a>
         </article>
-        <article class="card card--featured reveal" id="sitios">
+        <article class="card card--featured plan reveal" id="sitios">
+          <span class="plan__badge">Más elegido</span>
           <div class="card__icon">🌐</div>
-          <h2 style="font-size:1.7rem">Sitios web informativos</h2>
-          <p>La presencia completa de tu empresa en internet, con varias secciones y un diseño que refleja tu marca.</p>
+          <h2>Sitio web</h2>
+          <p class="plan__what">Tu empresa completa en internet, con varias páginas y un diseño que refleja tu marca.</p>
+          <p class="plan__price"><small>desde</small> Q4,500 <small>pago único</small></p>
           <ul>
-            <li>Hasta 5–8 secciones: inicio, servicios, nosotros, contacto…</li>
+            <li>Hasta 5 páginas: Inicio, Nosotros, Servicios, Galería y Contacto</li>
             <li>SEO técnico para aparecer en búsquedas</li>
-            <li>Integración con redes sociales, mapas y WhatsApp</li>
-            <li>Opcional: asistente con IA y conexión con APIs</li>
+            <li>Redes sociales, mapa y WhatsApp</li>
+            <li>Opcional: asistente con IA</li>
           </ul>
-          <a class="btn btn--primary" href="#" data-open-assistant>Quiero mi sitio web</a>
+          <p class="plan__time">⏱ Listo en 3 a 4 semanas</p>
+          <a class="btn btn--primary" href="#" data-wa="¡Hola KódIA! Me interesa el paquete Sitio web.">Quiero mi sitio web</a>
+        </article>
+        <article class="card plan reveal" id="tienda">
+          <div class="card__icon">🛒</div>
+          <h2>Tienda en línea</h2>
+          <p class="plan__what">Vende por internet las 24 horas: catálogo, carrito y pagos con tarjeta o pedido por WhatsApp.</p>
+          <p class="plan__price"><small>desde</small> Q8,000 <small>pago único</small></p>
+          <ul>
+            <li>Todo lo del sitio web</li>
+            <li>Catálogo con categorías y búsqueda</li>
+            <li>Carrito, pagos en línea y pedidos por WhatsApp</li>
+            <li>Panel para subir tus productos</li>
+          </ul>
+          <p class="plan__time">⏱ Lista en 5 a 8 semanas</p>
+          <a class="btn btn--ghost" href="#" data-wa="¡Hola KódIA! Me interesa el paquete Tienda en línea.">Quiero mi tienda</a>
         </article>
       </div>
+      <p class="container pricing-note reveal">Precios en quetzales. Dominio y hosting se cotizan aparte según tu proyecto. ¿Fuera de Guatemala? Te cotizamos en dólares.</p>
     </section>
 
     <section class="section section--alt">
@@ -99,8 +127,9 @@
           <h2>Resolvemos tus dudas</h2>
         </div>
         <div class="faq reveal">
-          <details><summary>¿Cuánto cuesta un sitio web?</summary><p>Depende de lo que necesites. Cuéntale tu proyecto a nuestro asistente o escríbenos por WhatsApp y te enviamos una cotización a la medida, sin compromiso.</p></details>
-          <details><summary>¿Cuánto tiempo tarda?</summary><p>Una landing page suele estar lista en pocas semanas, y un sitio informativo puede tomar un poco más según su tamaño. Te damos fechas claras desde el inicio.</p></details>
+          <details><summary>¿Cuánto cuesta un sitio web?</summary><p>La landing page empieza en Q2,500, el sitio web de 5 páginas en Q4,500 y la tienda en línea en Q8,000. El precio final depende del contenido y las funciones extra; te enviamos la cotización exacta sin compromiso.</p></details>
+          <details><summary>¿Cuál es la diferencia entre landing page y sitio web?</summary><p>La landing page es una sola página con un objetivo, por ejemplo captar clientes de un anuncio. El sitio web tiene varias páginas (inicio, nosotros, servicios, contacto) y presenta a tu empresa completa.</p></details>
+          <details><summary>¿Cuánto tiempo tarda?</summary><p>Una landing page, de 1 a 2 semanas; un sitio web, de 3 a 4; una tienda en línea, de 5 a 8. Te damos fechas claras desde el inicio.</p></details>
           <details><summary>¿Trabajan con clientes fuera de Guatemala?</summary><p>¡Sí! Trabajamos de forma remota con clientes de Latinoamérica, Estados Unidos, Canadá y España.</p></details>
           <details><summary>¿Puedo renovar el sitio que ya tengo?</summary><p>Claro. Analizamos tu sitio actual y lo reconstruimos para que sea más rápido, moderno y fácil de encontrar.</p></details>
           <details><summary>¿Qué es el asistente con IA?</summary><p>Es un chat inteligente que responde preguntas de tus clientes y te los envía con su necesidad resumida. Puedes probar uno en la esquina inferior derecha de esta página.</p></details>
@@ -127,12 +156,12 @@
       <div class="footer-grid">
         <div>
           <a class="logo" href="index.html">Kód<span>IA</span></a>
-          <p style="margin-top:14px">Sitios web a la medida e impulsados por IA. Desde Guatemala para todo el mundo hispanohablante.</p>
+          <p style="margin-top:14px">Páginas web, software para negocios y capacitación en IA. Desde Guatemala para todo el mundo hispanohablante.</p>
         </div>
         <div>
           <h4>Navegación</h4>
           <ul>
-            <li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="capacitacion.html">Capacitación IA</a></li><li><a href="proyectos.html">Proyectos</a></li><li><a href="contacto.html">Contacto</a></li>
+            <li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Páginas web</a></li><li><a href="salones.html">Software para salones</a></li><li><a href="clinicas.html">Software para clínicas</a></li><li><a href="capacitacion.html">Capacitación IA</a></li><li><a href="proyectos.html">Proyectos</a></li><li><a href="contacto.html">Contacto</a></li>
           </ul>
         </div>
         <div>

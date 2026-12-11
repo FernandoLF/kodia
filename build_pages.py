@@ -10,9 +10,25 @@ FUNDADOR = "Fernando López"
 PORTAFOLIO_URL = "https://fernandolf.github.io"
 OUT = Path(__file__).parent / "frontend"
 
+# (href, etiqueta, submenú)
 NAV = [
+    ("servicios.html", "Páginas web", [
+        ("servicios.html#landing", "Landing page", "Una página · desde Q2,500"),
+        ("servicios.html#sitios", "Sitio web", "5 páginas · desde Q4,500"),
+        ("servicios.html#tienda", "Tienda en línea", "Catálogo y pagos · desde Q8,000"),
+    ]),
+    ("salones.html", "Software para salones", []),
+    ("clinicas.html", "Software para clínicas", []),
+    ("capacitacion.html", "Capacitación IA", []),
+    ("contacto.html", "Contacto", []),
+]
+
+# Pie: todas las páginas, incluidas las que no van en el menú
+FOOTER_NAV = [
     ("index.html", "Inicio"),
-    ("servicios.html", "Servicios"),
+    ("servicios.html", "Páginas web"),
+    ("salones.html", "Software para salones"),
+    ("clinicas.html", "Software para clínicas"),
     ("capacitacion.html", "Capacitación IA"),
     ("proyectos.html", "Proyectos"),
     ("contacto.html", "Contacto"),
@@ -21,11 +37,24 @@ NAV = [
 WA_ICON = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.3 10.3 0 0 1-1.6-5.5C5.3 9.9 10.1 5.2 16 5.2s10.6 4.7 10.6 10.5S21.8 26.1 16 26.1zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>'
 
 
-def header(active: str) -> str:
-    links = "\n".join(
-        f'        <li><a href="{href}"{" aria-current=\"page\"" if href == active else ""}>{label}</a></li>'
-        for href, label in NAV
+def nav_item(href: str, label: str, sub: list, active: str) -> str:
+    current = ' aria-current="page"' if href == active else ""
+    if not sub:
+        return f'        <li><a href="{href}"{current}>{label}</a></li>'
+    items = "\n".join(
+        f'            <li><a href="{h}"><strong>{l}</strong><small>{d}</small></a></li>' for h, l, d in sub
     )
+    return f"""        <li class="has-sub">
+          <a href="{href}"{current}>{label}</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Ver paquetes de {label.lower()}">▾</button>
+          <ul class="sub-menu">
+{items}
+          </ul>
+        </li>"""
+
+
+def header(active: str) -> str:
+    links = "\n".join(nav_item(href, label, sub, active) for href, label, sub in NAV)
     return f"""  <a class="skip-link" href="#main">Saltar al contenido</a>
   <header class="site-header">
     <nav class="nav container" aria-label="Principal">
@@ -44,12 +73,12 @@ FOOTER = f"""  <footer class="site-footer">
       <div class="footer-grid">
         <div>
           <a class="logo" href="index.html">Kód<span>IA</span></a>
-          <p style="margin-top:14px">Sitios web a la medida e impulsados por IA. Desde Guatemala para todo el mundo hispanohablante.</p>
+          <p style="margin-top:14px">Páginas web, software para negocios y capacitación en IA. Desde Guatemala para todo el mundo hispanohablante.</p>
         </div>
         <div>
           <h4>Navegación</h4>
           <ul>
-            {"".join(f'<li><a href="{h}">{l}</a></li>' for h, l in NAV)}
+            {"".join(f'<li><a href="{h}">{l}</a></li>' for h, l in FOOTER_NAV)}
           </ul>
         </div>
         <div>
@@ -120,12 +149,12 @@ SCHEMA = f"""  <script type="application/ld+json">
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "KódIA",
-    "description": "Desarrollo de landing pages y sitios web a la medida con integración de inteligencia artificial, y capacitación en IA.",
+    "description": "Landing pages, sitios web y tiendas en línea a la medida, software en la nube para salones de belleza y clínicas, y capacitación en IA.",
     "url": "{SITE_URL}",
     "areaServed": ["GT", "MX", "US", "CA", "ES", "CO", "AR", "CL", "PE", "SV", "HN", "CR", "PA"],
     "address": {{ "@type": "PostalAddress", "addressLocality": "Ciudad de Guatemala", "addressCountry": "GT" }},
     "knowsLanguage": "es",
-    "serviceType": ["Landing pages", "Sitios web informativos", "Capacitación en inteligencia artificial"]
+    "serviceType": ["Landing pages", "Sitios web", "Tiendas en línea", "Software para salones de belleza", "Software para clínicas", "Capacitación en inteligencia artificial"]
   }}
   </script>
 """
@@ -173,18 +202,24 @@ INDEX = """  <main id="main">
           <span class="eyebrow">Lo que hacemos</span>
           <h2>Todo lo que necesitas para <span class="gradient-text">crecer en internet</span></h2>
         </div>
-        <div class="grid grid-3">
-          <article class="card reveal">
-            <div class="card__icon">🚀</div>
-            <h3>Landing pages</h3>
-            <p>Una página enfocada en un solo objetivo: que tus visitantes te escriban, te compren o se registren.</p>
-            <a href="servicios.html#landing">Conocer más →</a>
-          </article>
+        <div class="grid grid-4">
           <article class="card reveal">
             <div class="card__icon">🌐</div>
-            <h3>Sitios web informativos</h3>
-            <p>Tu empresa completa en línea: quiénes son, qué ofrecen y cómo contactarlos, con un diseño que inspira confianza.</p>
-            <a href="servicios.html#sitios">Conocer más →</a>
+            <h3>Páginas web</h3>
+            <p>Landing page, sitio web de 5 páginas o tienda en línea. Tres paquetes con precio claro desde el inicio.</p>
+            <a href="servicios.html">Ver paquetes →</a>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">💇</div>
+            <h3>Software para salones</h3>
+            <p>Agenda, clientes, cobros y comisiones en línea, con el logo y los colores de tu salón.</p>
+            <a href="salones.html">Conocer más →</a>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">🩺</div>
+            <h3>Software para clínicas</h3>
+            <p>Citas, pacientes y expediente clínico en la nube, con la imagen de tu clínica.</p>
+            <a href="clinicas.html">Conocer más →</a>
           </article>
           <article class="card reveal">
             <div class="card__icon">🧠</div>
@@ -273,39 +308,59 @@ INDEX = """  <main id="main">
 SERVICIOS = """  <main id="main">
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow">Servicios</span>
-        <h1>Soluciones web <span class="gradient-text">hechas para ti</span></h1>
-        <p class="lead">Cada proyecto es distinto. Por eso no usamos plantillas: escuchamos tu necesidad y construimos exactamente lo que tu negocio requiere.</p>
+        <span class="eyebrow">Páginas web</span>
+        <h1>Elige el paquete <span class="gradient-text">para tu negocio</span></h1>
+        <p class="lead">Tres paquetes con precio claro desde el inicio. Todos programados a la medida, sin plantillas. El precio final depende del contenido y las funciones extra que necesites.</p>
       </div>
     </section>
 
     <section class="section" style="padding-top:20px">
-      <div class="container grid grid-2">
-        <article class="card reveal" id="landing">
+      <div class="container grid grid-3 pricing">
+        <article class="card plan reveal" id="landing">
           <div class="card__icon">🚀</div>
-          <h2 style="font-size:1.7rem">Landing pages</h2>
-          <p>Ideal para lanzar un producto, promocionar un servicio o captar clientes desde tus anuncios en redes sociales.</p>
+          <h2>Landing page</h2>
+          <p class="plan__what">Una sola página enfocada en un objetivo: que te escriban, te compren o se registren.</p>
+          <p class="plan__price"><small>desde</small> Q2,500 <small>pago único</small></p>
           <ul>
-            <li>Diseño enfocado en convertir visitantes en clientes</li>
+            <li>1 página con todas sus secciones</li>
             <li>Botón de WhatsApp y formulario de contacto</li>
             <li>Optimizada para celulares y para Google</li>
-            <li>Opcional: asistente con IA para atender consultas</li>
+            <li>Ideal para anuncios en redes sociales</li>
           </ul>
-          <a class="btn btn--primary" href="#" data-open-assistant>Quiero una landing</a>
+          <p class="plan__time">⏱ Lista en 1 a 2 semanas</p>
+          <a class="btn btn--ghost" href="#" data-wa="¡Hola KódIA! Me interesa el paquete Landing page.">Quiero mi landing</a>
         </article>
-        <article class="card card--featured reveal" id="sitios">
+        <article class="card card--featured plan reveal" id="sitios">
+          <span class="plan__badge">Más elegido</span>
           <div class="card__icon">🌐</div>
-          <h2 style="font-size:1.7rem">Sitios web informativos</h2>
-          <p>La presencia completa de tu empresa en internet, con varias secciones y un diseño que refleja tu marca.</p>
+          <h2>Sitio web</h2>
+          <p class="plan__what">Tu empresa completa en internet, con varias páginas y un diseño que refleja tu marca.</p>
+          <p class="plan__price"><small>desde</small> Q4,500 <small>pago único</small></p>
           <ul>
-            <li>Hasta 5–8 secciones: inicio, servicios, nosotros, contacto…</li>
+            <li>Hasta 5 páginas: Inicio, Nosotros, Servicios, Galería y Contacto</li>
             <li>SEO técnico para aparecer en búsquedas</li>
-            <li>Integración con redes sociales, mapas y WhatsApp</li>
-            <li>Opcional: asistente con IA y conexión con APIs</li>
+            <li>Redes sociales, mapa y WhatsApp</li>
+            <li>Opcional: asistente con IA</li>
           </ul>
-          <a class="btn btn--primary" href="#" data-open-assistant>Quiero mi sitio web</a>
+          <p class="plan__time">⏱ Listo en 3 a 4 semanas</p>
+          <a class="btn btn--primary" href="#" data-wa="¡Hola KódIA! Me interesa el paquete Sitio web.">Quiero mi sitio web</a>
+        </article>
+        <article class="card plan reveal" id="tienda">
+          <div class="card__icon">🛒</div>
+          <h2>Tienda en línea</h2>
+          <p class="plan__what">Vende por internet las 24 horas: catálogo, carrito y pagos con tarjeta o pedido por WhatsApp.</p>
+          <p class="plan__price"><small>desde</small> Q8,000 <small>pago único</small></p>
+          <ul>
+            <li>Todo lo del sitio web</li>
+            <li>Catálogo con categorías y búsqueda</li>
+            <li>Carrito, pagos en línea y pedidos por WhatsApp</li>
+            <li>Panel para subir tus productos</li>
+          </ul>
+          <p class="plan__time">⏱ Lista en 5 a 8 semanas</p>
+          <a class="btn btn--ghost" href="#" data-wa="¡Hola KódIA! Me interesa el paquete Tienda en línea.">Quiero mi tienda</a>
         </article>
       </div>
+      <p class="container pricing-note reveal">Precios en quetzales. Dominio y hosting se cotizan aparte según tu proyecto. ¿Fuera de Guatemala? Te cotizamos en dólares.</p>
     </section>
 
     <section class="section section--alt">
@@ -332,8 +387,9 @@ SERVICIOS = """  <main id="main">
           <h2>Resolvemos tus dudas</h2>
         </div>
         <div class="faq reveal">
-          <details><summary>¿Cuánto cuesta un sitio web?</summary><p>Depende de lo que necesites. Cuéntale tu proyecto a nuestro asistente o escríbenos por WhatsApp y te enviamos una cotización a la medida, sin compromiso.</p></details>
-          <details><summary>¿Cuánto tiempo tarda?</summary><p>Una landing page suele estar lista en pocas semanas, y un sitio informativo puede tomar un poco más según su tamaño. Te damos fechas claras desde el inicio.</p></details>
+          <details><summary>¿Cuánto cuesta un sitio web?</summary><p>La landing page empieza en Q2,500, el sitio web de 5 páginas en Q4,500 y la tienda en línea en Q8,000. El precio final depende del contenido y las funciones extra; te enviamos la cotización exacta sin compromiso.</p></details>
+          <details><summary>¿Cuál es la diferencia entre landing page y sitio web?</summary><p>La landing page es una sola página con un objetivo, por ejemplo captar clientes de un anuncio. El sitio web tiene varias páginas (inicio, nosotros, servicios, contacto) y presenta a tu empresa completa.</p></details>
+          <details><summary>¿Cuánto tiempo tarda?</summary><p>Una landing page, de 1 a 2 semanas; un sitio web, de 3 a 4; una tienda en línea, de 5 a 8. Te damos fechas claras desde el inicio.</p></details>
           <details><summary>¿Trabajan con clientes fuera de Guatemala?</summary><p>¡Sí! Trabajamos de forma remota con clientes de Latinoamérica, Estados Unidos, Canadá y España.</p></details>
           <details><summary>¿Puedo renovar el sitio que ya tengo?</summary><p>Claro. Analizamos tu sitio actual y lo reconstruimos para que sea más rápido, moderno y fácil de encontrar.</p></details>
           <details><summary>¿Qué es el asistente con IA?</summary><p>Es un chat inteligente que responde preguntas de tus clientes y te los envía con su necesidad resumida. Puedes probar uno en la esquina inferior derecha de esta página.</p></details>
@@ -488,8 +544,11 @@ CONTACTO = """  <main id="main">
               <label for="servicio">Servicio</label>
               <select id="servicio" name="servicio">
                 <option>Landing page</option>
-                <option>Sitio web informativo</option>
+                <option>Sitio web</option>
+                <option>Tienda en línea</option>
                 <option>Renovar mi sitio actual</option>
+                <option>Software para salones</option>
+                <option>Software para clínicas</option>
                 <option>Capacitación en IA</option>
                 <option>Otro</option>
               </select>
@@ -505,13 +564,138 @@ CONTACTO = """  <main id="main">
   </main>
 """
 
+def software_page(eyebrow, h1a, h1b, lead, icon_hero, modulos, extra_title, extras, precio, precio_nota, wa):
+    mods = "\n".join(
+        f'          <article class="card reveal"><div class="card__icon">{i}</div><h3>{t}</h3><p>{d}</p></article>'
+        for i, t, d in modulos
+    )
+    ext = "\n".join(f"            <li>{e}</li>" for e in extras)
+    return f"""  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">{eyebrow} · <span class="soon">Próximamente</span></span>
+        <h1>{h1a} <span class="gradient-text">{h1b}</span></h1>
+        <p class="lead">{lead}</p>
+        <div class="btn-row" style="justify-content:center">
+          <a class="btn btn--primary" href="#" data-wa="{wa}">Quiero ser de los primeros</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Tu marca, nuestro sistema</span>
+          <h2>Se siente <span class="gradient-text">hecho para ti</span></h2>
+          <p class="lead">Nos das tu logo, tus colores y tu eslogan, y el sistema aparece con tu imagen: en la pantalla de inicio de sesión, en el menú y en los mensajes a tus clientes.</p>
+        </div>
+        <div class="brand-steps reveal">
+          <div class="brand-step"><span>🖼️</span><strong>Tu logo</strong></div>
+          <div class="brand-step__arrow">+</div>
+          <div class="brand-step"><span>🎨</span><strong>Tus colores</strong></div>
+          <div class="brand-step__arrow">+</div>
+          <div class="brand-step"><span>💬</span><strong>Tu eslogan</strong></div>
+          <div class="brand-step__arrow">=</div>
+          <div class="brand-step brand-step--result"><span>{icon_hero}</span><strong>Tu sistema</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Módulos</span>
+          <h2>Todo tu negocio <span class="gradient-text">en un solo lugar</span></h2>
+        </div>
+        <div class="grid grid-3">
+{mods}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid grid-2" style="align-items:start">
+        <article class="card reveal">
+          <div class="card__icon">☁️</div>
+          <h3>{extra_title}</h3>
+          <ul>
+{ext}
+          </ul>
+        </article>
+        <article class="card card--featured plan reveal">
+          <div class="card__icon">💳</div>
+          <h3>Precio</h3>
+          <p class="plan__price">{precio}</p>
+          <p>{precio_nota}</p>
+          <a class="btn btn--primary" href="#" data-wa="{wa}">Quiero una demostración</a>
+        </article>
+      </div>
+    </section>
+
+""" + CTA_BAND + "  </main>\n"
+
+
+SALONES = software_page(
+    "Software para salones", "Tu salón organizado,", "con tu propia marca",
+    "Un sistema en línea para salones de belleza, barberías y spas: agenda, clientes, cobros y comisiones. Entras desde la computadora o el celular, con el logo y los colores de tu salón.",
+    "💇",
+    [
+        ("📅", "Agenda y citas", "Citas por estilista y por servicio, sin choques de horario."),
+        ("📲", "Recordatorios por WhatsApp", "Tus clientes reciben un aviso antes de su cita y faltan menos."),
+        ("👥", "Clientes", "Historial de cada cliente: servicios, fechas y preferencias."),
+        ("💵", "Caja y cobros", "Registra pagos y cierra el día sin cuadernos."),
+        ("✂️", "Comisiones", "Calcula lo que le toca a cada estilista, automáticamente."),
+        ("📊", "Reportes con IA", "Ventas, horas más ocupadas y clientes que dejaron de venir."),
+    ],
+    "En la nube, siempre disponible",
+    [
+        "Tus datos guardados en la nube con respaldo diario",
+        "Entras desde cualquier computadora o celular",
+        "Si se va el internet, sigues trabajando y se sincroniza al volver",
+        "Usuarios con permisos: dueño, recepción y estilistas",
+    ],
+    "desde Q250 <small>al mes por sucursal</small>",
+    "Precio especial para los primeros salones que se unan. Incluye actualizaciones y soporte.",
+    "¡Hola KódIA! Me interesa el software para salones.",
+)
+
+CLINICAS = software_page(
+    "Software para clínicas", "Tu clínica en orden,", "con tu propia marca",
+    "Un sistema en línea para clínicas médicas, dentales y de estética: citas, pacientes y expediente clínico. Entras desde la computadora o el celular, con el logo y los colores de tu clínica.",
+    "🩺",
+    [
+        ("📅", "Agenda médica", "Citas por médico y por consultorio, con confirmación del paciente."),
+        ("📲", "Recordatorios por WhatsApp", "El paciente recibe un aviso antes de su cita y se reducen las ausencias."),
+        ("📁", "Expediente clínico", "Antecedentes, consultas, diagnósticos y archivos de cada paciente."),
+        ("💊", "Recetas", "Recetas con el membrete de tu clínica, listas para imprimir o enviar."),
+        ("💵", "Cobros", "Registra pagos por consulta y cierra el día con su reporte."),
+        ("📊", "Reportes con IA", "Pacientes atendidos, ingresos y tendencias para planificar."),
+    ],
+    "En la nube y con tus datos protegidos",
+    [
+        "Expedientes guardados en la nube con respaldo diario",
+        "Acceso con usuario y contraseña, con permisos por rol",
+        "Cada médico ve solo lo que le corresponde",
+        "Entras desde cualquier computadora o celular",
+    ],
+    "A cotizar",
+    "Depende del número de médicos y consultorios. Escríbenos y te preparamos una propuesta.",
+    "¡Hola KódIA! Me interesa el software para clínicas.",
+)
+
 PAGES = [
     ("index.html", "KódIA | Sitios web a la medida con inteligencia artificial",
      "Landing pages y sitios web a la medida, rápidos, seguros y optimizados para Google, con asistentes de IA. Desde Guatemala para todo el mundo hispanohablante.",
      INDEX, SCHEMA),
-    ("servicios.html", "Servicios: landing pages y sitios web | KódIA",
-     "Desarrollo de landing pages y sitios web informativos a la medida, sin plantillas. SEO, velocidad, seguridad e integración con IA y WhatsApp.",
+    ("servicios.html", "Páginas web: landing page, sitio web y tienda en línea | KódIA",
+     "Paquetes de páginas web a la medida en Guatemala: landing page desde Q2,500, sitio web de 5 páginas desde Q4,500 y tienda en línea desde Q8,000.",
      SERVICIOS, ""),
+    ("salones.html", "Software para salones de belleza | KódIA",
+     "Sistema en línea para salones de belleza, barberías y spas: agenda, recordatorios por WhatsApp, clientes, cobros y comisiones, con la marca de tu salón.",
+     SALONES, ""),
+    ("clinicas.html", "Software para clínicas | KódIA",
+     "Sistema en línea para clínicas: citas, recordatorios por WhatsApp, expediente clínico, recetas y cobros, con la marca de tu clínica.",
+     CLINICAS, ""),
     ("capacitacion.html", "Capacitación en inteligencia artificial | KódIA",
      "Talleres prácticos de IA en español para personas, emprendedores y empresas. Aprende a usar la inteligencia artificial para trabajar mejor y vender más.",
      CAPACITACION, ""),

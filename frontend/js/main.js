@@ -37,6 +37,14 @@ function initMenu() {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.textContent = open ? "✕" : "☰";
   });
+  // Submenú (Páginas web ▾): en escritorio se abre con el mouse; en teléfono, con la flecha
+  document.querySelectorAll(".sub-toggle").forEach((btn) => {
+    const sub = btn.nextElementSibling;
+    btn.addEventListener("click", () => {
+      const open = sub.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  });
 }
 
 // ---------- 2) Animaciones ----------
@@ -166,7 +174,7 @@ function initAssistant() {
     {
       key: "servicio",
       q: "¿Qué necesitas?",
-      options: ["Landing page", "Sitio web informativo", "Capacitación en IA", "Aún no lo sé"],
+      options: ["Landing page", "Sitio web", "Tienda en línea", "Software para salones", "Software para clínicas", "Capacitación en IA", "Aún no lo sé"],
     },
     { key: "sitio", q: "¿Ya tienes un sitio web? Si es así, compárteme el enlace (o escribe «no»)." },
     { key: "objetivo", q: "¿Qué te gustaría lograr? (más clientes, vender en línea, verse más profesional…)" },
@@ -213,7 +221,7 @@ function initAssistant() {
       addMessage(
         "¡Hola! 👋 Soy el asistente de KódIA. Cuéntame sobre tu proyecto y te doy una orientación inicial en un par de minutos."
       );
-      setQuick(["Quiero una landing page", "Quiero renovar mi sitio", "Me interesa aprender IA"]);
+      setQuick(["Quiero una página web", "Software para mi negocio", "Me interesa aprender IA"]);
     }
     setTimeout(() => input.focus(), 250);
   }
