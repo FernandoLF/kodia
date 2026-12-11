@@ -24,12 +24,12 @@
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "KódIA",
-    "description": "Desarrollo de landing pages y sitios web a la medida con integración de inteligencia artificial, y capacitación en IA.",
+    "description": "Landing pages, sitios web y tiendas en línea a la medida, software en la nube para salones de belleza y clínicas, y capacitación en IA.",
     "url": "https://fernandolf.github.io/kodia",
     "areaServed": ["GT", "MX", "US", "CA", "ES", "CO", "AR", "CL", "PE", "SV", "HN", "CR", "PA"],
     "address": { "@type": "PostalAddress", "addressLocality": "Ciudad de Guatemala", "addressCountry": "GT" },
     "knowsLanguage": "es",
-    "serviceType": ["Landing pages", "Sitios web informativos", "Capacitación en inteligencia artificial"]
+    "serviceType": ["Landing pages", "Sitios web", "Tiendas en línea", "Software para salones de belleza", "Software para clínicas", "Capacitación en inteligencia artificial"]
   }
   </script>
 </head>
@@ -39,10 +39,18 @@
     <nav class="nav container" aria-label="Principal">
       <a class="logo" href="index.html" aria-label="KódIA, inicio">Kód<span>IA</span></a>
       <ul class="nav-links">
-        <li><a href="index.html" aria-current="page">Inicio</a></li>
-        <li><a href="servicios.html">Servicios</a></li>
+        <li class="has-sub">
+          <a href="servicios.html">Páginas web</a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Ver paquetes de páginas web">▾</button>
+          <ul class="sub-menu">
+            <li><a href="servicios.html#landing"><strong>Landing page</strong><small>Una página · desde Q2,500</small></a></li>
+            <li><a href="servicios.html#sitios"><strong>Sitio web</strong><small>5 páginas · desde Q4,500</small></a></li>
+            <li><a href="servicios.html#tienda"><strong>Tienda en línea</strong><small>Catálogo y pagos · desde Q8,000</small></a></li>
+          </ul>
+        </li>
+        <li><a href="salones.html">Software para salones</a></li>
+        <li><a href="clinicas.html">Software para clínicas</a></li>
         <li><a href="capacitacion.html">Capacitación IA</a></li>
-        <li><a href="proyectos.html">Proyectos</a></li>
         <li><a href="contacto.html">Contacto</a></li>
       </ul>
       <a class="btn btn--primary" href="contacto.html" data-open-assistant>Cotiza gratis</a>
@@ -91,18 +99,24 @@
           <span class="eyebrow">Lo que hacemos</span>
           <h2>Todo lo que necesitas para <span class="gradient-text">crecer en internet</span></h2>
         </div>
-        <div class="grid grid-3">
-          <article class="card reveal">
-            <div class="card__icon">🚀</div>
-            <h3>Landing pages</h3>
-            <p>Una página enfocada en un solo objetivo: que tus visitantes te escriban, te compren o se registren.</p>
-            <a href="servicios.html#landing">Conocer más →</a>
-          </article>
+        <div class="grid grid-4">
           <article class="card reveal">
             <div class="card__icon">🌐</div>
-            <h3>Sitios web informativos</h3>
-            <p>Tu empresa completa en línea: quiénes son, qué ofrecen y cómo contactarlos, con un diseño que inspira confianza.</p>
-            <a href="servicios.html#sitios">Conocer más →</a>
+            <h3>Páginas web</h3>
+            <p>Landing page, sitio web de 5 páginas o tienda en línea. Tres paquetes con precio claro desde el inicio.</p>
+            <a href="servicios.html">Ver paquetes →</a>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">💇</div>
+            <h3>Software para salones</h3>
+            <p>Agenda, clientes, cobros y comisiones en línea, con el logo y los colores de tu salón.</p>
+            <a href="salones.html">Conocer más →</a>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">🩺</div>
+            <h3>Software para clínicas</h3>
+            <p>Citas, pacientes y expediente clínico en la nube, con la imagen de tu clínica.</p>
+            <a href="clinicas.html">Conocer más →</a>
           </article>
           <article class="card reveal">
             <div class="card__icon">🧠</div>
@@ -205,12 +219,12 @@
       <div class="footer-grid">
         <div>
           <a class="logo" href="index.html">Kód<span>IA</span></a>
-          <p style="margin-top:14px">Sitios web a la medida e impulsados por IA. Desde Guatemala para todo el mundo hispanohablante.</p>
+          <p style="margin-top:14px">Páginas web, software para negocios y capacitación en IA. Desde Guatemala para todo el mundo hispanohablante.</p>
         </div>
         <div>
           <h4>Navegación</h4>
           <ul>
-            <li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="capacitacion.html">Capacitación IA</a></li><li><a href="proyectos.html">Proyectos</a></li><li><a href="contacto.html">Contacto</a></li>
+            <li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Páginas web</a></li><li><a href="salones.html">Software para salones</a></li><li><a href="clinicas.html">Software para clínicas</a></li><li><a href="capacitacion.html">Capacitación IA</a></li><li><a href="proyectos.html">Proyectos</a></li><li><a href="contacto.html">Contacto</a></li>
           </ul>
         </div>
         <div>
